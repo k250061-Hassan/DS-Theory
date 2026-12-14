@@ -1,0 +1,44 @@
+#include <iostream>
+using namespace std;
+
+class Circular_Queue{
+
+    public:
+        int arr[5];
+        int front = -1;
+        int rear = -1;
+
+        bool isFull(){
+            return (rear+1) % 5 == front;
+        }
+
+        bool isEmpty(){
+            return front == -1;
+        }
+
+        void Enqueue(int value){
+            if(isFull()) return;
+            if(front == -1) front = rear = -1;
+            else{
+                rear = (rear+1) % 5;
+            }
+            arr[rear] = value;
+        }
+
+        int Dequeue(){
+            if(isEmpty()) return -1;
+            int value = arr[front];
+            if(front == rear) front  = rear = -1;
+            else{
+                front = (front+1) % 5;
+            }
+
+            return value;
+        }
+
+        void peek(){
+            if(isEmpty()) return;
+            cout << "Front Element: " << arr[front] << endl;
+        }
+        
+};
